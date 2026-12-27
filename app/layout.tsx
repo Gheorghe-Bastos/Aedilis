@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Geist_Mono, Inter, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
@@ -47,7 +48,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           <AuthProvider>
             <BoardsProvider initialBoards={mockBoards} initialLabels={mockLabels}>
-              <AppShell>{children}</AppShell>
+              <Suspense
+                fallback={
+                  <div className="flex min-h-screen items-center justify-center text-sm text-muted-foreground">
+                    Carregando...
+                  </div>
+                }
+              >
+                <AppShell>{children}</AppShell>
+              </Suspense>
             </BoardsProvider>
             <Toaster position="top-right" />
           </AuthProvider>

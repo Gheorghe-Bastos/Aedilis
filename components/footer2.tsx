@@ -10,10 +10,7 @@ export function Footer2({ className }: { className?: string }) {
             )}
         >
             <div className="flex flex-wrap items-center justify-between gap-2">
-                <p>
-                    © {new Date().getFullYear()} Vilicus. Gestão de quadros, colunas
-                    e cards.
-                </p>
+                <p>© 2026 Vilicus. Gestão de quadros, colunas e cards.</p>
                 <nav aria-label="Links do rodapé" className="flex items-center gap-4">
                     <Link href="/projetos" className="hover:text-foreground">
                         Projetos
