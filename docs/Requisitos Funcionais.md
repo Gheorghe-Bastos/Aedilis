@@ -150,9 +150,7 @@ O sistema deve permitir que usuários autenticados organizem seu trabalho por me
 - Ao excluir o card de origem, o sistema deve tratar o quadro interno conforme regra definida (exclusão em cascata ou desvinculação).
 
 ### RF17 — Hierarquia de quadros
-- É possível criar quadros internos a partir de cards de quadros internos, em múltiplos níveis.
-- O sistema deve evitar ciclos na hierarquia (um quadro não pode conter a si mesmo, direta ou indiretamente).
-- O usuário deve conseguir navegar entre os níveis hierárquicos.
+- Um card que já está em um quadro interno não pode ter outro quadro interno dentro dele.
 
 ### RF18 — Cadastro e login
 - O usuário pode criar uma conta com dados válidos.
