@@ -3,6 +3,7 @@ import { Geist_Mono, Inter, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { AuthProvider } from "@/lib/auth-context";
+import { BoardsProvider } from "@/lib/boards-context";
 import { AppShell } from "@/components/app-shell";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
@@ -44,7 +45,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           disableTransitionOnChange
         >
           <AuthProvider>
-            <AppShell>{children}</AppShell>
+            <BoardsProvider>
+              <AppShell>{children}</AppShell>
+            </BoardsProvider>
             <Toaster position="top-right" />
           </AuthProvider>
         </ThemeProvider>

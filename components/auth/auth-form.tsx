@@ -44,7 +44,7 @@ export function AuthForm({ mode }: AuthFormProps) {
             return
         }
 
-        router.replace("/")
+        router.replace("/projetos")
     }
 
     function fillDemoAccount() {
