@@ -175,7 +175,7 @@ export function BoardView({ boardId }: { boardId: string }) {
                                 <SheetTitle>Detalhes do card</SheetTitle>
                             </SheetHeader>
                             <div className="px-6 pb-6">
-                                <CardDetail card={selectedCard} />
+                                <CardDetail card={selectedCard} board={board} />
                             </div>
                         </>
                     )}

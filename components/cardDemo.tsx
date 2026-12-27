@@ -1,7 +1,5 @@
 "use client"
 
-import { differenceInCalendarDays, format, isBefore, startOfDay } from "date-fns"
-import { ptBR } from "date-fns/locale"
 import {
     CalendarClock,
     CheckSquare,
@@ -25,6 +23,7 @@ import {
 import { Avatar, AvatarFallback, AvatarGroup } from "@/components/ui/avatar"
 import { Label } from "@/components/label"
 import { Icon } from "@/components/icon"
+import { getDeadlineInfo } from "@/lib/date-utils"
 import { cn } from "@/lib/utils"
 
 export interface CardDemoProps {
@@ -37,31 +36,6 @@ export interface CardDemoProps {
     onDelete?: (card: CardType) => void
     onMove?: (card: CardType, toColumnId: string) => void
     className?: string
-}
-
-function getDueDateInfo(deadline: string) {
-    const due = startOfDay(new Date(deadline))
-    const today = startOfDay(new Date())
-    const days = differenceInCalendarDays(due, today)
-
-    if (isBefore(due, today)) {
-        return {
-            label: format(due, "dd MMM", { locale: ptBR }),
-            className: "text-destructive",
-        }
-    }
-
-    if (days <= 3) {
-        return {
-            label: format(due, "dd MMM", { locale: ptBR }),
-            className: "text-amber-600 dark:text-amber-400",
-        }
-    }
-
-    return {
-        label: format(due, "dd MMM", { locale: ptBR }),
-        className: "text-muted-foreground",
-    }
 }
 
 export function CardDemo({
@@ -78,7 +52,7 @@ export function CardDemo({
     const allItems = card.checklists.flatMap((checklist) => checklist.items)
     const completedItems = allItems.filter((item) => item.done).length
     const hasChecklist = allItems.length > 0
-    const dueDate = card.deadline ? getDueDateInfo(card.deadline) : null
+    const dueDate = card.deadline ? getDeadlineInfo(card.deadline) : null
     const hasActions = Boolean(onEdit || onDelete || (onMove && moveTargets.length > 0))
 
     return (
@@ -173,7 +147,7 @@ export function CardDemo({
                     {dueDate && (
                         <div className={cn("flex items-center gap-1", dueDate.className)}>
                             <Icon icon={CalendarClock} className="size-3.5" />
-                            <span className="text-xs font-medium">{dueDate.label}</span>
+                            <span className="text-xs font-medium">{dueDate.shortLabel}</span>
                         </div>
                     )}
 
