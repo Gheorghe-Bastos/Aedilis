@@ -1,7 +1,11 @@
 export type User = {
     id: string
-    userNickName: string
-    userEmail: string
-    userPass?: string
-    userProjectLen?: number
+    name: string
+    email: string
+    avatarUrl?: string
+    initials: string
+}
+
+export type Account = User & {
+    password: string
 }

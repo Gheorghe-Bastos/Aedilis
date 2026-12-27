@@ -1,6 +1,9 @@
-export type column = {
+import type { Card } from "./card"
+
+export type Column = {
     id: string
-    columnTitle: string
-    columnTaskLen: number
-    columnProgress: number
+    boardId: string
+    name: string
+    order: number
+    cards: Card[]
 }
