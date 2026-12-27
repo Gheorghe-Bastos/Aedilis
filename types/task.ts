@@ -1,10 +1,1 @@
-export type Task = {
-    id: string
-    taskTitle: string
-    taskDescription?: string
-    taskLabel?: string
-    taskProgress?: string
-    taskStartDate?: Date
-    taskDeadline?: Date
-    taskCountdown?: number
-}
+export type { Card as Task, Card } from "./card"
