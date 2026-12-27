@@ -29,6 +29,7 @@ export interface ColumnProps {
     onEditCard?: (card: Card) => void
     onDeleteCard?: (card: Card) => void
     onMoveCard?: (card: Card, toColumnId: string) => void
+    onReorderCard?: (card: Card, direction: -1 | 1) => void
     className?: string
 }
 
@@ -45,6 +46,7 @@ export function Column({
     onEditCard,
     onDeleteCard,
     onMoveCard,
+    onReorderCard,
     className,
 }: ColumnProps) {
     const [isEditing, setIsEditing] = useState(false)
@@ -158,7 +160,7 @@ export function Column({
             </header>
 
             <div className="flex w-full flex-col gap-2">
-                {sortedCards.map((card) => {
+                {sortedCards.map((card, cardIndex) => {
                     const cardLabels = card.labelIds
                         .map((id) => labels.find((label) => label.id === id))
                         .filter((label): label is LabelType => Boolean(label))
@@ -177,6 +179,9 @@ export function Column({
                             onEdit={onEditCard}
                             onDelete={onDeleteCard}
                             onMove={onMoveCard}
+                            onReorder={onReorderCard}
+                            canMoveUp={cardIndex > 0}
+                            canMoveDown={cardIndex < sortedCards.length - 1}
                         />
                     )
                 })}

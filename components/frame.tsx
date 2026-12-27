@@ -26,6 +26,7 @@ export interface FrameProps {
     onEditCard?: (card: Card) => void
     onDeleteCard?: (card: Card) => void
     onMoveCard?: (card: Card, toColumnId: string) => void
+    onReorderCard?: (card: Card, direction: -1 | 1) => void
     className?: string
 }
 
@@ -44,6 +45,7 @@ export function Frame({
     onEditCard,
     onDeleteCard,
     onMoveCard,
+    onReorderCard,
     className,
 }: FrameProps) {
     const [isEditingBoard, setIsEditingBoard] = useState(false)
@@ -139,6 +141,7 @@ export function Frame({
                         onEditCard={onEditCard}
                         onDeleteCard={onDeleteCard}
                         onMoveCard={onMoveCard}
+                        onReorderCard={onReorderCard}
                     />
                 ))}
 

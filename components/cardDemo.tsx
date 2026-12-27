@@ -1,6 +1,8 @@
 "use client"
 
 import {
+    ArrowDown,
+    ArrowUp,
     CalendarClock,
     CheckSquare,
     LayoutDashboard,
@@ -35,6 +37,9 @@ export interface CardDemoProps {
     onEdit?: (card: CardType) => void
     onDelete?: (card: CardType) => void
     onMove?: (card: CardType, toColumnId: string) => void
+    onReorder?: (card: CardType, direction: -1 | 1) => void
+    canMoveUp?: boolean
+    canMoveDown?: boolean
     className?: string
 }
 
@@ -47,13 +52,21 @@ export function CardDemo({
     onEdit,
     onDelete,
     onMove,
+    onReorder,
+    canMoveUp = false,
+    canMoveDown = false,
     className,
 }: CardDemoProps) {
     const allItems = card.checklists.flatMap((checklist) => checklist.items)
     const completedItems = allItems.filter((item) => item.done).length
     const hasChecklist = allItems.length > 0
     const dueDate = card.deadline ? getDeadlineInfo(card.deadline) : null
-    const hasActions = Boolean(onEdit || onDelete || (onMove && moveTargets.length > 0))
+    const hasActions = Boolean(
+        onEdit ||
+        onDelete ||
+        (onMove && moveTargets.length > 0) ||
+        (onReorder && (canMoveUp || canMoveDown))
+    )
 
     return (
         <Card
@@ -100,6 +113,27 @@ export function CardDemo({
                                     <Icon icon={Pencil} />
                                     Editar card
                                 </DropdownMenuItem>
+                            )}
+                            {onReorder && (canMoveUp || canMoveDown) && (
+                                <>
+                                    <DropdownMenuSeparator />
+                                    {canMoveUp && (
+                                        <DropdownMenuItem
+                                            onClick={() => onReorder(card, -1)}
+                                        >
+                                            <Icon icon={ArrowUp} />
+                                            Mover para cima
+                                        </DropdownMenuItem>
+                                    )}
+                                    {canMoveDown && (
+                                        <DropdownMenuItem
+                                            onClick={() => onReorder(card, 1)}
+                                        >
+                                            <Icon icon={ArrowDown} />
+                                            Mover para baixo
+                                        </DropdownMenuItem>
+                                    )}
+                                </>
                             )}
                             {onMove && moveTargets.length > 0 && (
                                 <>

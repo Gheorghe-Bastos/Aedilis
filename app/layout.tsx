@@ -4,6 +4,7 @@ import "./globals.css";
 import { cn } from "@/lib/utils";
 import { AuthProvider } from "@/lib/auth-context";
 import { BoardsProvider } from "@/lib/boards-context";
+import { mockBoards, mockLabels } from "@/lib/mock-data";
 import { AppShell } from "@/components/app-shell";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
@@ -45,7 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           disableTransitionOnChange
         >
           <AuthProvider>
-            <BoardsProvider>
+            <BoardsProvider initialBoards={mockBoards} initialLabels={mockLabels}>
               <AppShell>{children}</AppShell>
             </BoardsProvider>
             <Toaster position="top-right" />

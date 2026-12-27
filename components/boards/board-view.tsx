@@ -131,6 +131,27 @@ export function BoardView({ boardId }: { boardId: string }) {
                     moveCard(card.id, toColumnId)
                     toast.success("Card movido.")
                 }}
+                onReorderCard={(card, direction) => {
+                    const column = board.columns.find(
+                        (item) => item.id === card.columnId
+                    )
+                    if (!column) return
+                    const sortedCards = [...column.cards].sort(
+                        (a, b) => a.order - b.order
+                    )
+                    const index = sortedCards.findIndex(
+                        (item) => item.id === card.id
+                    )
+                    const targetIndex = index + direction
+                    if (
+                        index === -1 ||
+                        targetIndex < 0 ||
+                        targetIndex >= sortedCards.length
+                    ) {
+                        return
+                    }
+                    moveCard(card.id, card.columnId, targetIndex)
+                }}
             />
 
             {cardDialog?.mode === "create" && (
