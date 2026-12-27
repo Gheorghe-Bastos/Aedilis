@@ -42,7 +42,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     if (!user) return null
 
     return (
-        <div className="flex min-h-screen gap-2">
+        <div className="flex min-h-screen flex-col gap-2 md:flex-row">
             <SideBar />
             <div className="flex min-w-0 flex-1 flex-col">
                 <main className="flex-1">{children}</main>
